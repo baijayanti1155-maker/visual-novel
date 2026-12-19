@@ -1,0 +1,146 @@
+
+body {
+    margin: 0;
+    background: #222;
+    font-family: Arial, sans-serif;
+}
+
+.game-screen {
+    width: 900px;
+    height: 550px;
+    margin: 30px auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.background {
+    width: 100%;
+    height: 100%;
+    background-image: url("library.jpg");
+    background-size: cover;
+    background-position: center;
+    position: absolute;
+}
+
+.character {
+    position: absolute;
+    bottom: 130px;
+    left: 100px;
+    height: 320px;
+    width: auto;
+    object-fit: contain;
+    opacity: 0;
+transform: translateX(-40px);
+animation: alexEnter 1s ease forwards;
+}
+
+.dialogue-box {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 130px;
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
+    box-sizing: border-box;
+    padding: 15px;
+}
+
+.character-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffd580;
+}
+
+#nextButton {
+    padding: 8px 20px;
+    background: #ffd580;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+#choices {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+#choices button {
+    padding: 10px;
+    cursor: pointer;
+    background: #526a85;
+    color: white;
+    border: none;
+}
+@keyframes alexEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+@keyframes mayaEnter {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Visual novel choice buttons */
+
+#choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+#choices button {
+    background: linear-gradient(
+        135deg,
+        #A77B3E,
+        #805A2D
+    );
+
+    color: #FFFFFF;
+    border: 1px solid #C49A5A;
+    border-radius: 9px;
+
+    padding: 11px 18px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+/* Hover effect */
+
+#choices button:hover {
+    background: linear-gradient(
+        135deg,
+        #C49A5A,
+        #A77B3E
+    );
+
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Keyboard focus */
+
+#choices button:focus-visible {
+    outline: 2px solid #F5D99B;
+    outline-offset: 3px;
+}
